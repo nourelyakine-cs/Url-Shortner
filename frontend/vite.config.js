@@ -1,16 +1,10 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
-import path from "path"
-import tailwindcss from "@tailwindcss/vite"
-import react from "@vitejs/plugin-react"
-import { defineConfig } from "vite"
-// https://vite.dev/config/
-export default defineConfig({
-  plugins: [react()],
-  resolve: {
-    alias: {
-      "@": path.resolve(__dirname, "./src"),
-    },
-  },
+import tailwindcss from '@tailwindcss/vite'
 
+export default defineConfig({
+  plugins: [
+    react(),
+    tailwindcss(), // <-- C'est ce plugin qui active Tailwind v4 dans Vite
+  ],
 })
